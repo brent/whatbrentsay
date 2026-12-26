@@ -171,8 +171,10 @@ const FeaturePostItem = ({
   content,
   thumb,
 }) => {
-  const regex = /<p><a href="(?<href>.*)">(?<label>.*)<\/a><\/p>/;
-  const { href } = content.match(regex).groups;
+  // WordPress controls this markup and can add attributes to any tag (7.0 added
+  // class="wp-block-paragraph"), so only look for a paragraph starting with a link.
+  const regex = /<p\b[^>]*>\s*<a\b[^>]*?\shref="(?<href>[^"]*)"/;
+  const href = content?.match(regex)?.groups.href ?? uri;
 
   return (
     <>
